@@ -32,3 +32,6 @@ h1, h2, h3 { font-family: var(--font-head), system-ui, sans-serif; letter-spacin
 
 :root { color-scheme: only light; }
 html, body { background-color: var(--color-paper); color: var(--color-ink); }
+
+/* Whatever else injects a dark body rule (framework error pages, extensions), the page stays light */
+@media (prefers-color-scheme: dark) { html, body { background-color: var(--color-paper) !important; color: var(--color-ink) !important; color-scheme: only light; } }
