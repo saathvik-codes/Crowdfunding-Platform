@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
@@ -7,6 +7,8 @@ import "./globals.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
+
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   title: { default: "FundStarter - fund ideas that matter", template: "%s | FundStarter" },
