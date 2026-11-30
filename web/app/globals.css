@@ -30,5 +30,5 @@ h1, h2, h3 { font-family: var(--font-head), system-ui, sans-serif; letter-spacin
   .chip { @apply inline-flex items-center rounded-lg bg-brand-soft px-2.5 py-1 text-xs font-semibold capitalize text-brand-dark; }
 }
 
-:root { color-scheme: light; }
+:root { color-scheme: only light; }
 html, body { background-color: var(--color-paper); color: var(--color-ink); }

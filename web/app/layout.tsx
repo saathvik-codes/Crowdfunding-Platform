@@ -6,7 +6,7 @@ import "./globals.css";
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#ffffff" };
+export const viewport: Viewport = { colorScheme: "only light", themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   title: { default: "FundStarter - fund ideas that matter", template: "%s | FundStarter" },
