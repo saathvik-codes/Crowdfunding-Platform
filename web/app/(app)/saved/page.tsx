@@ -18,7 +18,7 @@ export default function Saved() {
     <div className="grid gap-5">
       <div><h1 className="text-2xl font-bold">Saved campaigns</h1><p className="text-muted">Campaigns you are keeping an eye on.</p></div>
       {list.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map((c) => <CampaignCard key={c.id} c={c} saved onSave={unsave} />)}</div>
-        : <Empty art="cf-empty-activity" title="Nothing saved yet" text="Press Save on any campaign and it will wait for you here." action={<Link href="/explore" className="btn btn-primary mt-2">Explore campaigns</Link>} />}
+        : <Empty art="cf-empty-saved" title="Nothing saved yet" text="Press Save on any campaign and it will wait for you here." action={<Link href="/explore" className="btn btn-primary mt-2">Explore campaigns</Link>} />}
     </div>
   );
 }

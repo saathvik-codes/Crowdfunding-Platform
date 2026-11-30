@@ -16,7 +16,9 @@ export default function Creator() {
   if (!d) return <div className="card h-64 animate-pulse bg-[#efece4]" />;
   return (
     <div className="grid gap-6">
-      <header className="card grid items-center gap-4 overflow-hidden p-6 md:grid-cols-[1fr_auto]">
+      <header className="card overflow-hidden">
+        <Image src="/art/cf-creator-banner.webp" alt="" width={1100} height={275} className="h-32 w-full object-cover sm:h-44" priority />
+        <div className="grid items-center gap-4 p-6">
         <div className="grid gap-2">
           <span className="grid size-14 place-items-center rounded-full bg-brand text-xl font-bold text-white">{d.user.name.charAt(0).toUpperCase()}</span>
           <h1 className="text-3xl font-bold">{d.user.name}</h1>
@@ -28,7 +30,7 @@ export default function Creator() {
             <div><dt className="text-muted">Backers</dt><dd className="text-xl font-bold">{d.stats.backers}</dd></div>
           </dl>
         </div>
-        <Image src="/art/cf-admin.webp" alt="" width={260} height={200} className="hidden h-auto w-56 md:block" />
+        </div>
       </header>
       <h2 className="text-xl font-bold">Campaigns</h2>
       {d.campaigns.length === 0 ? <Empty art="cf-empty-projects" title="No public campaigns yet" /> : (

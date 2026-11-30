@@ -155,7 +155,7 @@ export default function CampaignPage() {
                 <button className="btn btn-primary">Post</button>
               </form>
             ) : <p className="text-sm text-muted"><Link className="font-semibold text-brand-dark" href={`/login?next=/campaigns/${id}`}>Sign in</Link> to join the conversation.</p>}
-            {comments.length === 0 ? <Empty art="cf-empty-activity" title="No comments yet" text="Start the conversation." /> : comments.map((cm) => (
+            {comments.length === 0 ? <Empty art="cf-empty-comments" title="No comments yet" text="Start the conversation." /> : comments.map((cm) => (
               <div key={cm.id} className="card flex items-start justify-between gap-3 p-4">
                 <div><p className="text-sm font-bold">{cm.user_name} {cm.user_id === c.creator_id && <span className="chip ml-1">Creator</span>} <span className="font-normal text-muted">· {when(cm.created_at)}</span></p><p className="mt-1 text-sm">{cm.body}</p></div>
                 {(user?.id === cm.user_id || user?.role === "admin") && <button className="text-xs font-semibold text-red-700" onClick={() => removeComment(cm.id)}>Delete</button>}
@@ -216,6 +216,7 @@ export default function CampaignPage() {
           )}
           {!open && <p className="rounded-xl bg-[#f1efe9] px-3 py-2 text-sm text-muted">{c.status === "successful" ? "This campaign reached its goal." : "This campaign is closed."}</p>}
           {isOwner && c.status === "active" && <Link href={`/campaigns/${c.id}/edit`} className="btn btn-ghost">Edit campaign</Link>}
+          <Image src="/art/cf-milestones.webp" alt="" width={640} height={240} className="h-auto w-full rounded-xl border border-line bg-white" />
           <div className="grid grid-cols-2 gap-2">
             <button className="btn btn-ghost" onClick={toggleSave} aria-pressed={saved}>{saved ? "Saved" : "Save"}</button>
             <button className="btn btn-ghost" onClick={share}>{copied ? <><Check className="size-4" />Copied</> : <><Share2 className="size-4" />Share</>}</button>
@@ -223,6 +224,7 @@ export default function CampaignPage() {
           <button className="inline-flex items-center gap-1.5 justify-self-start text-xs font-semibold text-muted hover:text-ink" onClick={async () => { await navigator.clipboard.writeText(shareUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); }}><Link2 className="size-3.5" />Copy link</button>
           {msg && <Notice kind={msg.kind}>{msg.text}</Notice>}
         </div>
+        <div className="card flex items-center gap-3 p-4"><Image src="/art/cf-share.webp" alt="" width={600} height={420} className="h-20 w-auto" /><div><b className="block text-sm">Know someone who would back this?</b><button className="text-sm font-semibold text-brand-dark" onClick={share}>Share this campaign</button></div></div>
 
         <div className="card grid gap-1 p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Creator</p>
