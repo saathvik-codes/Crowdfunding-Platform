@@ -22,7 +22,7 @@ export default function Analytics() {
   return (
     <div className="grid gap-6">
       <h1 className="text-3xl font-bold">Platform analytics</h1>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
         {[["Campaigns", p.total_campaigns], ["Funds pledged", money(p.total_pledged_amount)], ["Active backers", p.active_backers], ["Success rate", `${Math.round(Number(d.rates?.success_rate || 0))}%`]].map(([l, v]) => (
           <div key={String(l)} className="bg-white p-4"><dt className="text-sm text-muted">{l}</dt><dd className="mt-1 text-2xl font-bold">{v ?? 0}</dd></div>))}
       </dl>

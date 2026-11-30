@@ -8,10 +8,10 @@ type Pledge = { id: number; campaign_id: number; amount: number; campaign_title:
 type Note = { id: number; title: string; message: string; is_read: number; created_at: string };
 
 function Stat({ label, value }: { label: string; value: string | number }) {
-  return <div className="bg-white p-4"><dt className="text-sm text-muted">{label}</dt><dd className="mt-1 text-2xl font-bold">{value}</dd></div>;
+  return <div className="min-w-0 border-l-2 border-accent/70 pl-3"><dt className="truncate text-sm text-muted">{label}</dt><dd className="mt-0.5 text-2xl font-bold">{value}</dd></div>;
 }
 const Strip = ({ children }: { children: React.ReactNode }) => (
-  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">{children}</dl>
+  <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">{children}</dl>
 );
 
 function Notifications() {
