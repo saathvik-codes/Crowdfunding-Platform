@@ -74,7 +74,7 @@ export default function CampaignPage() {
     } catch (err) { setMsg({ kind: "error", text: err instanceof Error ? err.message : "Pledge failed" }); }
   }
   async function toggleSave() {
-    if (!user) { window.location.href = "/login"; return; }
+    if (!user) { window.location.href = `/login?next=/campaigns/${id}`; return; }
     const r = await api<{ saved: boolean }>(`/saved/${c!.id}`, { method: "POST", body: {} });
     setSaved(r.saved);
   }
@@ -154,7 +154,7 @@ export default function CampaignPage() {
                 <input className="input" placeholder="Ask a question or cheer them on" maxLength={1000} value={comment} onChange={(e) => setComment(e.target.value)} aria-label="Comment" />
                 <button className="btn btn-primary">Post</button>
               </form>
-            ) : <p className="text-sm text-muted"><Link className="font-semibold text-brand-dark" href="/login">Sign in</Link> to join the conversation.</p>}
+            ) : <p className="text-sm text-muted"><Link className="font-semibold text-brand-dark" href={`/login?next=/campaigns/${id}`}>Sign in</Link> to join the conversation.</p>}
             {comments.length === 0 ? <Empty art="cf-empty-activity" title="No comments yet" text="Start the conversation." /> : comments.map((cm) => (
               <div key={cm.id} className="card flex items-start justify-between gap-3 p-4">
                 <div><p className="text-sm font-bold">{cm.user_name} {cm.user_id === c.creator_id && <span className="chip ml-1">Creator</span>} <span className="font-normal text-muted">· {when(cm.created_at)}</span></p><p className="mt-1 text-sm">{cm.body}</p></div>
@@ -212,7 +212,7 @@ export default function CampaignPage() {
                 <button className="btn btn-primary">Back this campaign</button>
                 <p className="text-xs text-muted">Held until the deadline. If the goal is missed you get every rupee back.</p>
               </form>
-            ) : <Link href="/login" className="btn btn-primary">Sign in to back this</Link>
+            ) : <Link href={`/login?next=/campaigns/${id}`} className="btn btn-primary">Sign in to back this</Link>
           )}
           {!open && <p className="rounded-xl bg-[#f1efe9] px-3 py-2 text-sm text-muted">{c.status === "successful" ? "This campaign reached its goal." : "This campaign is closed."}</p>}
           {isOwner && c.status === "active" && <Link href={`/campaigns/${c.id}/edit`} className="btn btn-ghost">Edit campaign</Link>}

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
-import Header from "@/components/Header";
 import "./globals.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
@@ -21,8 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body className="min-h-dvh antialiased">
         <AuthProvider>
-          <Suspense fallback={null}><Header /></Suspense>
-          <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6"><Suspense fallback={<div className="card h-64 animate-pulse bg-[#efece4]" />}>{children}</Suspense></main>
+          {children}
         </AuthProvider>
       </body>
     </html>

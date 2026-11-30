@@ -1,7 +1,7 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { api, CATEGORIES, type User } from "@/lib/api";
+import { api, CATEGORIES, safeNext, type User } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Notice, useGuard } from "@/components/ui";
 
@@ -9,6 +9,7 @@ export default function Onboarding() {
   const { ready, user } = useGuard({ needOnboarding: false });
   const { refresh } = useAuth();
   const router = useRouter();
+  const next = useSearchParams().get("next");
   const [role, setRole] = useState<string>("");
   const [bio, setBio] = useState("");
   const [location, setLocation] = useState("");
@@ -24,7 +25,7 @@ export default function Onboarding() {
     try {
       await api<{ user: User }>("/onboarding", { body: { role: current, bio, location, interests } });
       await refresh();
-      router.replace("/dashboard");
+      router.replace(safeNext(next, user?.role === "admin" ? "/admin" : "/dashboard"));
     } catch (err) { setError(err instanceof Error ? err.message : "Could not save your profile"); }
     finally { setBusy(false); }
   }

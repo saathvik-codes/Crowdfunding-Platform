@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { Notice } from "@/components/ui";
@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui";
 export default function Register() {
   const { register } = useAuth();
   const router = useRouter();
+  const next = useSearchParams().get("next");
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "investor" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,7 +19,7 @@ export default function Register() {
     e.preventDefault();
     if (form.password.length < 6) { setError("Use at least 6 characters for the password."); return; }
     setBusy(true); setError("");
-    try { await register({ ...form, name: form.name.trim(), email: form.email.trim() }); router.replace("/onboarding"); }
+    try { await register({ ...form, name: form.name.trim(), email: form.email.trim() }); router.replace(`/onboarding${next ? `?next=${encodeURIComponent(next)}` : ""}`); }
     catch (err) { setError(err instanceof Error ? err.message : "Could not create the account"); }
     finally { setBusy(false); }
   }
@@ -41,7 +42,7 @@ export default function Register() {
         <div><label className="label" htmlFor="password">Password</label><input id="password" className="input" type="password" autoComplete="new-password" minLength={6} required value={form.password} onChange={(e) => set("password", e.target.value)} /></div>
         {error && <Notice kind="error">{error}</Notice>}
         <button className="btn btn-primary" disabled={busy}>{busy ? "Creating…" : "Create account"}</button>
-        <p className="text-sm text-muted">Already registered? <Link className="font-semibold text-brand-dark" href="/login">Sign in</Link></p>
+        <p className="text-sm text-muted">Already registered? <Link className="font-semibold text-brand-dark" href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`}>Sign in</Link></p>
       </form>
       <Image src="/art/cf-auth-signup.webp" alt="" width={700} height={600} priority className="hidden h-auto w-full rounded-2xl border border-line bg-white md:block" />
     </div>

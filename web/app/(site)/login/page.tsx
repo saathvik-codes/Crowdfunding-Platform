@@ -1,14 +1,18 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { Notice } from "@/components/ui";
+import { safeNext } from "@/lib/api";
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const router = useRouter();
+  const next = useSearchParams().get("next");
+  useEffect(() => { if (user) router.replace(safeNext(next, user.onboarded || user.role === "admin" ? (user.role === "admin" ? "/admin" : "/dashboard") : "/onboarding")); }, [user, next, router]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -19,7 +23,7 @@ export default function Login() {
     setBusy(true); setError("");
     try {
       const u = await login(email.trim(), password);
-      router.replace(u.onboarded || u.role === "admin" ? "/dashboard" : "/onboarding");
+      router.replace(u.onboarded || u.role === "admin" ? safeNext(next, u.role === "admin" ? "/admin" : "/dashboard") : `/onboarding${next ? `?next=${encodeURIComponent(next)}` : ""}`);
     } catch (err) { setError(err instanceof Error ? err.message : "Could not sign in"); }
     finally { setBusy(false); }
   }
@@ -33,7 +37,7 @@ export default function Login() {
         <div><label className="label" htmlFor="password">Password</label><input id="password" className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
         {error && <Notice kind="error">{error}</Notice>}
         <button className="btn btn-primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="text-sm text-muted">New here? <Link className="font-semibold text-brand-dark" href="/register">Create an account</Link></p>
+        <p className="text-sm text-muted">New here? <Link className="font-semibold text-brand-dark" href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`}>Create an account</Link></p>
       </form>
       <Image src="/art/cf-auth-signin.webp" alt="" width={700} height={600} priority className="hidden h-auto w-full rounded-2xl border border-line bg-white md:block" />
     </div>

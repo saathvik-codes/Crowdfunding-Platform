@@ -37,3 +37,6 @@ export const money = (n: number | string | undefined | null) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(n || 0));
 export const pct = (c: Campaign) => Math.min(100, Math.round(Number(c.goal_amount) > 0 ? (Number(c.total_pledged || c.current_funds) / Number(c.goal_amount)) * 100 : 0));
 export const when = (s: string) => new Date(s.replace(" ", "T") + (s.includes("T") || s.includes("Z") ? "" : "Z")).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+// Only follow same-site paths from ?next=, never another origin
+export const safeNext = (n: string | null | undefined, fallback: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : fallback);

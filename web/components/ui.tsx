@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { money, pct, type Campaign } from "@/lib/api";
 
@@ -66,13 +66,14 @@ export function CampaignCard({ c, saved, onSave }: { c: Campaign; saved?: boolea
 export function useGuard(opts: { role?: string[]; needOnboarding?: boolean } = {}) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const path = usePathname();
   const roles = opts.role?.join(",");
   useEffect(() => {
     if (loading) return;
-    if (!user) { router.replace("/login"); return; }
-    if (opts.needOnboarding !== false && !user.onboarded && user.role !== "admin") { router.replace("/onboarding"); return; }
+    if (!user) { router.replace(`/login?next=${encodeURIComponent(path)}`); return; }
+    if (opts.needOnboarding !== false && !user.onboarded && user.role !== "admin") { router.replace(`/onboarding?next=${encodeURIComponent(path)}`); return; }
     if (roles && !roles.split(",").includes(user.role)) router.replace("/dashboard");
-  }, [user, loading, router, roles, opts.needOnboarding]);
+  }, [user, loading, router, roles, opts.needOnboarding, path]);
   return { user, ready: !loading && !!user };
 }
 

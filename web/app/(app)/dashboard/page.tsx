@@ -49,7 +49,7 @@ function Investor() {
           <div className="card divide-y divide-line">{(d.pledges as any[]).map((p) => (
             <Link key={p.id} href={`/campaigns/${p.campaign_id}`} className="flex flex-wrap items-center justify-between gap-2 p-4 hover:bg-[#faf9f5]">
               <div><b>{p.campaign_title}</b><p className="text-xs text-muted">{when(p.timestamp)} · {p.campaign_status}</p></div><b>{money(p.amount)}</b></Link>))}</div>
-        ) : <Empty art="cf-empty-pledges" title="No pledges yet" text="Find something you believe in and back it." action={<Link href="/" className="btn btn-primary mt-2">Explore campaigns</Link>} />}
+        ) : <Empty art="cf-empty-pledges" title="No pledges yet" text="Find something you believe in and back it." action={<Link href="/explore" className="btn btn-primary mt-2">Explore campaigns</Link>} />}
       </section>
       <section className="grid gap-3"><h2 className="text-xl font-bold">Saved for later</h2>
         {saved.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{saved.map((c) => <CampaignCard key={c.id} c={c} />)}</div> : <p className="text-sm text-muted">Tap Save on any campaign to keep it here.</p>}

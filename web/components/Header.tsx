@@ -13,14 +13,14 @@ export default function Header() {
 
   const links = user
     ? [
-        { href: "/", label: "Explore" },
+        { href: "/explore", label: "Explore" },
         { href: "/dashboard", label: "Dashboard" },
         ...(user.role === "entrepreneur" ? [{ href: "/campaigns/new", label: "Start a campaign" }] : []),
         ...(user.role === "admin" ? [{ href: "/admin", label: "Admin" }] : []),
         { href: "/wallet", label: "Wallet" },
         { href: "/analytics", label: "Analytics" },
       ]
-    : [{ href: "/", label: "Explore" }];
+    : [{ href: "/explore", label: "Explore" }];
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95">
