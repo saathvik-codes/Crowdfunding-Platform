@@ -9,7 +9,7 @@ export default function Header() {
   const { user, loading, logout } = useAuth();
   const path = usePathname();
   const router = useRouter();
-  if (path === "/login" || path === "/register") return null;
+  if (path === "/login" || path === "/register" || path === "/onboarding") return null;
 
   const links = user
     ? [

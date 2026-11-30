@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { api, CATEGORIES, safeNext, type User } from "@/lib/api";
@@ -7,7 +9,7 @@ import { Notice, useGuard } from "@/components/ui";
 
 export default function Onboarding() {
   const { ready, user } = useGuard({ needOnboarding: false });
-  const { refresh } = useAuth();
+  const { refresh, logout } = useAuth();
   const router = useRouter();
   const next = useSearchParams().get("next");
   const [role, setRole] = useState<string>("");
@@ -31,7 +33,18 @@ export default function Onboarding() {
   }
 
   return (
-    <form onSubmit={finish} className="card mx-auto grid max-w-2xl gap-5 p-6 sm:p-8">
+    <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[minmax(0,22rem)_1fr]">
+    <aside className="hidden content-between gap-6 bg-brand-soft p-8 md:grid">
+      <Link href="/" className="flex items-center gap-2 font-[family-name:var(--font-head)] text-xl font-bold text-brand-dark"><Image src="/icon-192.png" alt="" width={28} height={28} className="size-7 rounded-lg" />FundStarter</Link>
+      <Image src="/art/cf-carousel-create.webp" alt="" width={600} height={420} className="h-auto w-full" />
+      <div className="grid gap-3 text-sm">
+        <b className="font-[family-name:var(--font-head)] text-xl">Set up once, then get going</b>
+        <p>Back campaigns or launch your own.</p><p>Pledges stay in escrow until the deadline.</p><p>You can change all of this later in Settings.</p>
+        <button type="button" className="mt-2 w-fit text-sm font-semibold text-brand-dark underline" onClick={() => { logout(); router.replace("/login"); }}>&larr; Back to sign in</button>
+      </div>
+    </aside>
+    <form onSubmit={finish} className="grid content-start gap-5 p-6 sm:p-8">
+      <div className="flex items-center justify-between md:hidden"><Link href="/" className="text-sm font-semibold text-brand-dark">&larr; Home</Link><button type="button" className="text-sm font-semibold text-muted" onClick={() => { logout(); router.replace("/login"); }}>Sign out</button></div>
       <div>
         <h1 className="text-3xl font-bold">Welcome, {user.name.split(" ")[0]}</h1>
         <p className="mt-1 text-muted">Three quick things so the platform fits you. You can change them later in settings.</p>
@@ -63,5 +76,6 @@ export default function Onboarding() {
       {error && <Notice kind="error">{error}</Notice>}
       <button className="btn btn-primary justify-self-start" disabled={busy}>{busy ? "Saving…" : "Finish setup"}</button>
     </form>
+    </div>
   );
 }
